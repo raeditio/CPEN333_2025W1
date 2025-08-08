@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sequence Diagram</title>
+    <style>
+        #sequenceDiagram {
+            width: 1000px;
+            height: 700px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="sequenceDiagram"></canvas>
+    <script>
+        const canvas = document.getElementById('sequenceDiagram');
+        const ctx = canvas.getContext('2d');
+
+        // Increase canvas width for better spacing between participants
+        canvas.width = 1200;
+        canvas.height = 700;
+
+        // Adjusted participant positions with more space
+        const participants = [
+            { name: "Client", x: 100 },
+            { name: "EventManager", x: 300 },
+            { name: "Hotelier", x: 500 },
+            { name: "Florist", x: 700 },
+            { name: "Caterer", x: 900 },
+            { name: "Musician", x: 1100 }
+        ];
+
+        // Draw participants and lifelines
+        ctx.font = "16px Arial";
+        ctx.fillStyle = "black"; // Set font color to black
+        ctx.strokeStyle = "black"; // Set stroke color to black
+        participants.forEach(participant => {
+            // Draw hollow participant box with class name inside
+            ctx.strokeRect(participant.x - 60, 50, 120, 30); // Hollow rectangle
+            ctx.fillText(participant.name, participant.x - ctx.measureText(participant.name).width / 2, 70);
+            
+            // Draw lifeline
+            ctx.beginPath();
+            ctx.moveTo(participant.x, 80);
+            ctx.lineTo(participant.x, 600);
+            ctx.strokeStyle = "gray";
+            ctx.stroke();
+        });
+
+        // Function to draw an activation bar (thick block)
+        function drawActivationBar(x, y, height) {
+            ctx.fillStyle = "lightblue";
+            ctx.fillRect(x - 5, y, 10, height);
+            ctx.fillStyle = "black"; // Reset font color to black after drawing the activation bar
+        }
+
+        // Function to draw call messages (arrows with a solid line)
+        function drawCallMessage(fromX, toX, y, message, offsetX = 0) {
+            ctx.beginPath();
+            ctx.moveTo(fromX, y);
+            ctx.lineTo(toX, y);
+            ctx.strokeStyle = "black";
+            ctx.stroke();
+            
+            // Draw arrowhead based on direction
+            if (toX > fromX) { // Rightward arrow
+                ctx.beginPath();
+                ctx.moveTo(toX - 10, y - 5);
+                ctx.lineTo(toX, y);
+                ctx.lineTo(toX - 10, y + 5);
+            } else { // Leftward arrow
+                ctx.beginPath();
+                ctx.moveTo(toX + 10, y - 5);
+                ctx.lineTo(toX, y);
+                ctx.lineTo(toX + 10, y + 5);
+            }
+            ctx.fill();
+            
+            // Draw message text with offset if provided
+            ctx.fillText(message, (fromX + toX) / 2 - 30 + offsetX, y - 5);
+        }
+
+        // Function to draw response messages (arrows with a dashed line)
+        function drawResponseMessage(fromX, toX, y, message) {
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(fromX, y);
+            ctx.lineTo(toX, y);
+            ctx.strokeStyle = "black";
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Draw arrowhead based on direction
+            if (toX > fromX) { // Rightward arrow
+                ctx.beginPath();
+                ctx.moveTo(toX - 10, y - 5);
+                ctx.lineTo(toX, y);
+                ctx.lineTo(toX - 10, y + 5);
+            } else { // Leftward arrow
+                ctx.beginPath();
+                ctx.moveTo(toX + 10, y - 5);
+                ctx.lineTo(toX, y);
+                ctx.lineTo(toX + 10, y + 5);
+            }
+            ctx.fill();
+
+            // Draw message text
+            ctx.fillText(message, (fromX + toX) / 2 - 30, y - 5);
+        }
+
+        // Sequence of interactions
+        let y = 150;
+
+        // Client asks EventManager to arrange the event
+        drawCallMessage(participants[0].x, participants[1].x, y, "askEventManager()", -30); // Offset to move the label slightly to the left
+        drawActivationBar(participants[1].x, y, 300); // Activation bar for EventManager
+
+        y += 50;
+        drawCallMessage(participants[1].x, participants[2].x, y, "bookHotel()");
+        drawActivationBar(participants[2].x, y, 50); // Activation bar for Hotelier
+        y += 50;
+        drawResponseMessage(participants[2].x, participants[1].x, y, "Hotel is booked");
+
+        y += 50;
+        drawCallMessage(participants[1].x, participants[3].x, y, "setFlowerRequirements()");
+        drawActivationBar(participants[3].x, y, 50); // Activation bar for Florist
+        y += 50;
+        drawResponseMessage(participants[3].x, participants[1].x, y, "Flowers arranged");
+
+        y += 50;
+        drawCallMessage(participants[1].x, participants[4].x, y, "setCuisine()");
+        drawActivationBar(participants[4].x, y, 50); // Activation bar for Caterer
+        y += 50;
+        drawResponseMessage(participants[4].x, participants[1].x, y, "Cuisine selected");
+
+        y += 50;
+        drawCallMessage(participants[1].x, participants[5].x, y, "setMusicType()");
+        drawActivationBar(participants[5].x, y, 50); // Activation bar for Musician
+        y += 50;
+        drawResponseMessage(participants[5].x, participants[1].x, y, "Music set");
+
+        y += 50;
+        drawResponseMessage(participants[1].x, participants[0].x, y, "Event arranged");
+
+    </script>
+</body>
+</html>

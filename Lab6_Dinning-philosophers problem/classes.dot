@@ -1,0 +1,5 @@
+digraph "classes" {
+rankdir=BT
+charset="utf-8"
+"blah.BMI" [color="black", fontcolor="black", label=<{BMI|height<br ALIGN="LEFT"/>weight<br ALIGN="LEFT"/>|getBMI(): float<br ALIGN="LEFT"/>getStatus(): str<br ALIGN="LEFT"/>}>, shape="record", style="solid"];
+}

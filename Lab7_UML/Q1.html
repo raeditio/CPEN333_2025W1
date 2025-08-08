@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Diagram</title>
+    <style>
+        /* Scale the canvas to display size */
+        #classDiagram {
+            width: 1000px;
+            height: 900px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="classDiagram" width="1200" height="1200"></canvas>
+    <script>
+        const canvas = document.getElementById('classDiagram');
+        const ctx = canvas.getContext('2d');
+
+        // Set text styles for better readability
+        ctx.font = "20px Arial";
+        ctx.lineWidth = 3;
+
+        // Function to draw a box for a class
+        function drawClass(x, y, width, height, title, attributes, methods) {
+            // Draw title box
+            ctx.strokeRect(x, y, width, 40);
+            ctx.fillText(title, x + 10, y + 25);
+
+            // Draw attributes box
+            const attributesHeight = attributes.length * 25 + 15;
+            ctx.strokeRect(x, y + 40, width, attributesHeight);
+            attributes.forEach((attr, index) => {
+                ctx.fillText(attr, x + 10, y + 65 + index * 25);
+            });
+
+            // Draw methods box
+            const methodsHeight = methods.length * 25 + 15;
+            ctx.strokeRect(x, y + 40 + attributesHeight, width, methodsHeight);
+            methods.forEach((method, index) => {
+                ctx.fillText(method, x + 10, y + 65 + attributesHeight + index * 25);
+            });
+        }
+
+        // Draw the GeometricObject class (centered above Circle and Rectangle)
+        drawClass(400, 100, 400, 200, "GeometricObject",
+            ["- __color: str", "- __filled: bool"],
+            ["+ getColor(): str", "+ setColor(color: str): void", "+ isFilled(): bool", "+ setFilled(filled: bool): void", "+ __str__(): str"]
+        );
+
+        // Draw the Circle class
+        drawClass(100, 500, 400, 200, "Circle",
+            ["- __radius: float"],
+            ["+ getRadius(): float", "+ setRadius(radius: float): void", "+ getArea(): float", "+ getDiameter(): float", "+ getPerimeter(): float", "+ printCircle(): void"]
+        );
+
+        // Draw the Rectangle class
+        drawClass(700, 500, 400, 200, "Rectangle",
+            ["- __width: float", "- __height: float"],
+            ["+ getWidth(): float", "+ setWidth(width: float): void", "+ getHeight(): float", "+ setHeight(height: float): void", "+ getArea(): float", "+ getPerimeter(): float"]
+        );
+
+        // Draw inheritance lines with a 90-degree connection
+        const midpointX = 600; // Midpoint between Circle and Rectangle classes
+
+        // Line from bottom center of GeometricObject down to midpoint
+        ctx.beginPath();
+        ctx.moveTo(600, 370); // Bottom center of GeometricObject
+        ctx.lineTo(midpointX, 420); // Vertical line to midpoint
+        ctx.stroke();
+
+        // Horizontal line connecting midpoint to Circle and Rectangle
+        ctx.beginPath();
+        ctx.moveTo(300, 420); // Midpoint start from Circle
+        ctx.lineTo(900, 420); // Horizontal line to Rectangle
+        ctx.stroke();
+
+        // Vertical line from Circle to midpoint
+        ctx.beginPath();
+        ctx.moveTo(300, 420); // Bottom center of Circle
+        ctx.lineTo(300, 500); // Up to midpoint
+        ctx.stroke();
+
+        // Vertical line from Rectangle to midpoint
+        ctx.beginPath();
+        ctx.moveTo(900, 420); // Bottom center of Rectangle
+        ctx.lineTo(900, 500); // Up to midpoint
+        ctx.stroke();
+
+        // Draw arrowhead pointing to GeometricObject (for inheritance)
+        function drawArrowhead(context, x, y, size) {
+            ctx.beginPath();
+            ctx.moveTo(x, y);               // Tip of the arrow
+            ctx.lineTo(x - size, y + size * 2); // Left base of the arrow
+            ctx.lineTo(x + size, y + size * 2); // Right base of the arrow
+            ctx.closePath();
+            ctx.stroke();
+        }
+
+        // Arrowhead pointing up to GeometricObject
+        drawArrowhead(ctx, 600, 350, 10);
+
+    </script>
+</body>
+</html>

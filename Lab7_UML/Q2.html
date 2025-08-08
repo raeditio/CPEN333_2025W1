@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management Class Diagram</title>
+    <style>
+        #classDiagram {
+            width: 1000px;
+            height: 900px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="classDiagram" width="1200" height="1200"></canvas>
+    <script>
+        const canvas = document.getElementById('classDiagram');
+        const ctx = canvas.getContext('2d');
+
+        ctx.font = "20px Arial";
+        ctx.lineWidth = 3;
+
+        // Function to draw a simplified class box with only the class name
+        function drawClass(x, y, width, height, title) {
+            ctx.strokeRect(x, y, width, height);
+            ctx.fillText(title, x + 10, y + height / 2 + 5);
+        }
+
+        // Function to draw an open diamond for aggregation
+        function drawOpenDiamond(x, y, size) {
+            ctx.beginPath();
+            ctx.moveTo(x, y); // Diamond tip
+            ctx.lineTo(x - size, y - size); // Left edge
+            ctx.lineTo(x, y - 2 * size); // Top edge
+            ctx.lineTo(x + size, y - size); // Right edge
+            ctx.closePath();
+            ctx.stroke();
+        }
+
+        // Function to draw an open arrowhead for dependency, pointing downwards
+        function drawOpenArrowhead(x, y, size) {
+            ctx.beginPath();
+            ctx.moveTo(x, y);               // Arrow tip
+            ctx.lineTo(x - size, y - size * 2); // Left side of arrow
+            ctx.moveTo(x, y);               // Arrow tip
+            ctx.lineTo(x + size, y - size * 2); // Right side of arrow
+            ctx.stroke();
+        }
+
+        // Draw classes
+        drawClass(500, 100, 200, 50, "Client"); // Client box at the top
+        drawClass(500, 300, 200, 50, "EventManager"); // EventManager box below Client
+        drawClass(100, 500, 200, 50, "Hotelier");
+        drawClass(350, 500, 200, 50, "Florist");
+        drawClass(600, 500, 200, 50, "Caterer");
+        drawClass(850, 500, 200, 50, "Musician");
+
+        // Single vertical line from EventManager to midpoint below
+        const midpointY = 420; // Y coordinate for the midpoint
+        ctx.beginPath();
+        ctx.moveTo(600, 350); // Bottom center of EventManager
+        ctx.lineTo(600, midpointY); // Down to midpoint
+        ctx.stroke();
+
+        // Horizontal line connecting to the 4 aggregation classes
+        ctx.beginPath();
+        ctx.moveTo(200, midpointY); // Left endpoint at Florist
+        ctx.lineTo(950, midpointY); // Right endpoint at Musician
+        ctx.stroke();
+
+        // Vertical lines from midpoint to each class, with open diamonds
+        ctx.beginPath();
+        ctx.moveTo(200, midpointY); // Start of Florist line
+        ctx.lineTo(200, 480); // Down to Florist
+        ctx.stroke();
+        drawOpenDiamond(200, 500, 10); // Open diamond for Florist
+
+        ctx.beginPath();
+        ctx.moveTo(450, midpointY); // Start of Hotelier line
+        ctx.lineTo(450, 480); // Down to Hotelier
+        ctx.stroke();
+        drawOpenDiamond(450, 500, 10); // Open diamond for Hotelier
+
+        ctx.beginPath();
+        ctx.moveTo(700, midpointY); // Start of Caterer line
+        ctx.lineTo(700, 480); // Down to Caterer
+        ctx.stroke();
+        drawOpenDiamond(700, 500, 10); // Open diamond for Caterer
+
+        ctx.beginPath();
+        ctx.moveTo(950, midpointY); // Start of Musician line
+        ctx.lineTo(950, 480); // Down to Musician
+        ctx.stroke();
+        drawOpenDiamond(950, 500, 10); // Open diamond for Musician
+
+        // Dependency line from Client to EventManager with an open arrowhead
+        ctx.setLineDash([5, 5]); // Dashed line for dependency
+        ctx.beginPath();
+        ctx.moveTo(600, 150); // Bottom center of Client
+        ctx.lineTo(600, 300); // Top center of EventManager
+        ctx.stroke();
+        ctx.setLineDash([]); // Reset line dash to solid
+
+        // Draw open arrowhead for dependency from Client to EventManager, pointing downwards
+        drawOpenArrowhead(600, 300, 10);
+
+    </script>
+</body>
+</html>

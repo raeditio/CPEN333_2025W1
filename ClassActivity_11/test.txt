@@ -1,0 +1,28 @@
+"""Q1. Code review is careful, systematic study of source code by others."""
+
+# Q2 below
+
+import unittest
+from demo import Arithmetic
+
+class TestArithmetic(unittest.TestCase):
+
+    def setUp(self):
+        self.arithmetic = Arithmetic()
+
+    # Test cases for the add method
+    def test_add_positive_numbers(self):
+        self.assertEqual(self.arithmetic.add(3, 4), 7, "Adding positive numbers failed")
+
+    def test_add_negative_numbers(self):
+        self.assertEqual(self.arithmetic.add(-5, -3), -8, "Adding negative numbers failed")
+
+    # Test cases for the subtract method
+    def test_subtract_positive_numbers(self):
+        self.assertEqual(self.arithmetic.subtract(10, 4), 6, "Subtracting positive numbers failed") # This test will fail
+
+    def test_subtract_with_zero(self):
+        self.assertEqual(self.arithmetic.subtract(5, 0), 5, "Subtracting with zero failed") # This test will fail as well
+
+if __name__ == "__main__":
+    unittest.main()
